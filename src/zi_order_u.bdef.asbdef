@@ -1,0 +1,80 @@
+unmanaged implementation in class zbp_i_order_u unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_ORDER_U alias Order
+draft table zrom_d_order
+etag master ChangedAt
+lock master total etag ChangedAt
+authorization master ( instance )
+{
+
+
+  // Standard Operations
+
+  create ( authorization : global );
+  update;
+  delete;
+
+  // Draft Operations
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  // Fields
+  field ( readonly ) Orderid, CreatedBy, CreatedAt, LastChangedBy, ChangedAt;
+  field ( numbering : managed ) OrderId;
+
+    // Associations
+   association _OrderItem { create; with draft;}
+
+  mapping for zrom_order
+    {
+      OrderId       = orderid;
+      CustomerId    = customerid;
+      OrderDate     = orderdate;
+      Curr          = curr;
+      Amount        = amount;
+      Status        = status;
+      Comments      = comments;
+      CreatedBy     = createdby;
+      CreatedAt     = createdat;
+      LastChangedBy = lastchangedby;
+      ChangedAt     = changedat;
+    }
+
+}
+
+define behavior for ZI_ORDER_ITEM_U alias OrderItem
+draft table zrom_d_order_i
+etag master ChangedAt
+lock dependent by _Order
+authorization dependent by _Order
+//late numbering
+{
+  // Standard Operations
+  update;
+  delete;
+
+  // Fields
+  field ( readonly ) Orderitemid, OrderId;
+  field ( numbering : managed ) OrderItemId;
+// Associations
+    association _Order { with draft; }
+
+  mapping for zrom_order_i
+    {
+      OrderItemId   = orderitemid;
+      OrderId       = orderid;
+      ProductName   = productname;
+      UnitField     = unitfield;
+      Quantity      = quantity;
+      cukyfield     = Cukyfield;
+      UnitPrice     = unitprice;
+      CreatedBy     = createdby;
+      CreatedAt     = createdat;
+      LastChangedBy = lastchangedby;
+      ChangedAt     = changedat;
+    }
+}

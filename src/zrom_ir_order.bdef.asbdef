@@ -1,0 +1,59 @@
+unmanaged implementation in class zcl_rom_ir_order_handler unique;
+strict ( 2 );
+//------------------Step1  --------------------------------//
+with draft;
+//------------------Step1  --------------------------------//
+
+define behavior for ZROM_IR_ORDER alias order
+//------------------Step2  --------------------------------//
+draft table zrom_d_order
+//------------------Step2  --------------------------------//
+early numbering
+lock master
+//------------------Step3  --------------------------------//
+total etag Lastchangedby
+//------------------Step3  --------------------------------//
+
+authorization master ( instance )
+//------------------Step4  --------------------------------//
+etag master Lastchangedby
+//------------------Step4  --------------------------------//
+{
+  //------------------Draft --------------------------------//
+  draft action edit;
+  draft action Discard;
+  draft action Resume;
+  draft action Activate;
+  draft determine action prepare;
+  //------------------Draft --------------------------------//
+
+  //------------------Operations --------------------------------//
+  create ( authorization : global );
+  update;
+  delete;
+  //------------------Operations --------------------------------//
+
+  //------------------Field --------------------------------//
+  field ( readonly ) Orderid;
+  //------------------Field --------------------------------//
+
+  //------------------Mapping --------------------------------//
+
+
+
+  mapping for zrom_order control zcs_rom_order
+    {
+      Orderid       = orderid;
+      Customerid    = customerid;
+      Orderdate     = orderdate;
+      Curr          = curr;
+      Amount        = amount;
+      Status        = status;
+      Comments      = comments;
+      Createdby     = createdby;
+      Createdat     = createdat;
+      Lastchangedby = lastchangedby;
+      Changedat     = changedat;
+    }
+  //------------------Mapping --------------------------------//
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition of Order -UnManaged'
+define service ZSD_ORDER_UNMANAGED {
+  expose ZROM_CR_ORDER;
+}

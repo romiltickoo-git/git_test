@@ -1,0 +1,105 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+    typeName: 'Order App',
+    typeNamePlural: 'Total No Orders',
+    
+    title: {
+        type: #STANDARD,
+        label: 'Status',
+        value: 'Status'
+    },
+    
+    description: {
+        type: #STANDARD,
+        label: 'Curr',
+        value: 'Curr'   
+    }    
+}
+annotate entity ZROM_CR_ORDER
+    with 
+{
+ @UI.facet: [{
+      id: 'ID_ORDER',
+      purpose: #STANDARD,
+      position:10 ,
+      label: 'Order Header',
+      type: #IDENTIFICATION_REFERENCE
+  }
+//  {
+//    id : 'ID_ITEMS',
+//   purpose: #STANDARD,
+//    position: 20,
+//    label: 'Order Items',
+//    type: #LINEITEM_REFERENCE
+//    targetElement: '_items'
+  
+//  }
+  ]
+
+  @UI.lineItem: [ { position: 10 , label: 'Order Id' },
+                  { type: #FOR_ACTION, dataAction: 'Setstatus', label: 'Complete' }
+                ]
+  @UI.identification: [ { position: 10 , label: 'Order Id'  }
+                        //{ type: #FOR_ACTION, dataAction: 'Setstatus', label: 'Complete' }
+                ]
+  Orderid;
+  @UI.hidden: true
+  @UI.selectionField: [{  position: 10 } 
+                ]     
+  @UI.lineItem: [ { position: 20 , label: 'Customer Id' }
+                ]
+  @UI.identification: [ { position: 20 , label: 'Customer Id'  }
+                ]
+  @Consumption.valueHelpDefinition: [{
+      entity: {
+          name: 'ZROM_C_CUSTOMER_VH',
+          element: 'CustomerUuid'     
+      }
+         
+  }]
+  Customerid;
+  @UI.lineItem: [ { position: 30 , label: 'Order Date' }
+                ]
+  @UI.identification: [ { position: 30 , label: 'Order Date'  }
+                ]
+  Orderdate;
+  @UI.lineItem: [ { position: 40 , label: 'Currency' }
+                ]
+  @UI.identification: [ { position: 40 , label: 'Currency'  }
+                ]
+  Curr;
+  @UI.lineItem: [ { position: 50 , label: 'Amount' }
+                ]
+  @UI.identification: [ { position: 50 , label: 'Amount'  }
+                ]
+  Amount;
+  @UI.selectionField: [{  position: 20 } 
+                ] 
+  @UI.lineItem: [ { position: 60 , label: 'Status'  }
+                ]
+  @UI.identification: [ { position: 60 , label: 'Status'  }
+                ]
+  @Consumption.valueHelpDefinition: [{  
+                                         entity:{
+                                                    name: 'ZROM_C_ORDER_STATUS_VH',
+                                                    element: 'value_low' 
+                                                }
+                                    }]   
+                                    
+  Status;
+  @UI.lineItem: [ { position: 70 , label: 'Comments' }
+                ]
+  @UI.identification: [ { position: 70 , label: 'Comments'  }
+                ]
+  Comments;
+  @UI.hidden: true
+  Createdby;
+  @UI.hidden: true
+  Createdat;
+  @UI.hidden: true
+  Lastchangedby;
+  @UI.hidden: true
+  Changedat;
+    
+}
